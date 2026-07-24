@@ -40,6 +40,7 @@ class Metrics:
 
 
 def build_pipeline(random_state: int = 0) -> Pipeline:
+    # gradient boosting, defaults are fine here
     return Pipeline(
         steps=[
             ("preprocess", build_preprocessor()),

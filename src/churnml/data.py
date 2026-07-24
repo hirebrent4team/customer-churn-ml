@@ -32,8 +32,9 @@ def generate(n_samples: int = 5000, seed: int = 0) -> pd.DataFrame:
     has_addon_service = rng.random(n_samples) < 0.4
 
     total_charges = tenure_months * monthly_charges + rng.normal(0, 50, size=n_samples)
-    total_charges = total_charges.clip(0, None)
+    total_charges = total_charges.clip(0, None)  # no negative bills
 
+    # two-year is the default/reference case
     contract_weight = np.select(
         [contract_type == "month-to-month", contract_type == "one-year"],
         [1.2, 0.1],

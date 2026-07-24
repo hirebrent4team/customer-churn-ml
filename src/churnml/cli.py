@@ -31,7 +31,7 @@ def cmd_predict(args: argparse.Namespace) -> int:
         print(f"error: input is missing columns: {sorted(missing)}", file=sys.stderr)
         return 1
 
-    probabilities = pipeline.predict_proba(df[FEATURE_COLUMNS])[:, 1]
+    probabilities = pipeline.predict_proba(df[FEATURE_COLUMNS])[:, 1]  # positive class only
     df = df.copy()
     df["churn_probability"] = probabilities.round(4)
 
